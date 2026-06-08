@@ -1,0 +1,31 @@
+@import "tailwindcss";
+
+* { scrollbar-width: none; -ms-overflow-style: none; }
+*::-webkit-scrollbar { display: none; }
+::selection { background: rgba(0,229,255,0.2); color: #fff; }
+
+/* Typed cursor blink — pseudo element, Tailwind nahi kar sakta */
+.typed-cursor::after {
+  content: '|';
+  margin-left: 2px;
+  animation: blink 0.8s step-end infinite;
+  color: #00e5ff;
+}
+
+/* Keyframes — sirf yahi CSS mein rakhni hai */
+@keyframes blink       { 0%,100%{opacity:1} 50%{opacity:0} }
+@keyframes glitchBar   { 0%{transform:translateX(0);opacity:.8} 20%{transform:translateX(6px);opacity:1} 60%{transform:translateX(-8px);opacity:.4} 100%{transform:translateX(0);opacity:.8} }
+@keyframes arrowBounce { 0%,100%{transform:translateY(0);opacity:.8} 50%{transform:translateY(6px);opacity:.3} }
+@keyframes scrollLeft  { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+/* Preloader */
+#preloader-root.hide { opacity:0; pointer-events:none; transition: opacity 0.6s ease; }
+
+/* Toast */
+.toast { position:fixed; bottom:2rem; right:2rem; background:#111; color:#fff; padding:1rem 1.5rem; border-radius:10px; border:1px solid rgba(0,229,255,0.3); z-index:99999; transform:translateY(20px); opacity:0; transition:all 0.3s ease; }
+.toast.show  { transform:translateY(0); opacity:1; }
+.toast-error { border-color:rgba(255,80,80,0.4) !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration:0.01ms !important; transition-duration:0.01ms !important; }
+}
